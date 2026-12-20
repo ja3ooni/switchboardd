@@ -27,9 +27,12 @@ bind = "127.0.0.1:4720"
 # db = "/Users/you/.switchboard/switchboard.db"
 
 [laya]
-# "mock" (built-in deterministic heuristic) or "http" (sidecar)
-mode = "mock"
+# "http" (sidecar), "onnx" (--features local-onnx), or "candle" (--features local-candle)
+mode = "http"
 url = "http://127.0.0.1:8088"
+# model_path = "/Users/you/.switchboard/models/laya/model.onnx"
+# tokenizer_path = "/Users/you/.switchboard/models/laya/tokenizer.json"
+use_metal = false
 timeout_ms = 250
 temperature = 1.0
 min_confidence = 0.60
@@ -41,6 +44,19 @@ min_margin = 0.15
 fast_model = "gemini-2.5-flash-lite"
 balanced_model = "gemini-2.5-flash"
 deep_model = "gemini-2.5-pro"
+# fallback_provider = "codex"
+
+[providers.codex]
+fast_model = "gpt-5-mini"
+balanced_model = "gpt-5-codex"
+deep_model = "gpt-5.3-codex"
+# fallback_provider = "gemini"
+
+[providers.claude]
+fast_model = "claude-haiku-4-5"
+balanced_model = "claude-sonnet-4-5"
+deep_model = "claude-opus-4-5"
+# fallback_provider = "gemini"
 ```
 
 ## Daemon CLI Flags & Environment Variables
@@ -51,7 +67,7 @@ deep_model = "gemini-2.5-pro"
 | `--bind` | `SWITCHBOARD_BIND` | `127.0.0.1:4720` | TCP bind address |
 | `--socket` | `SWITCHBOARD_SOCKET` | — | Unix domain socket path |
 | `--db` | `SWITCHBOARD_DB` | `~/.switchboard/switchboard.db` | SQLite database path |
-| `--token` | `SWITCHBOARD_TOKEN` | `switchboard-dev-token` | Bearer token for `POST /v1/route` |
+| `--token` | `SWITCHBOARD_TOKEN` | `switchboard-dev-token` | Bearer token for `POST /v1/route` & `POST /v1/pin` |
 | `--laya-url` | `SWITCHBOARD_LAYA_URL` | — | Overrides `laya.url` and selects `http` mode |
 | `--no-shadow` | — | `false` | Sets `shadow_mode = false` |
 

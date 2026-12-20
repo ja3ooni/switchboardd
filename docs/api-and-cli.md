@@ -24,16 +24,19 @@ Request body:
   "turn_kind": "user_turn",
   "task_text": "Refactor retry loop",
   "user_pin": null,
-  "retry_count": 0
+  "retry_count": 0,
+  "provider_unavailable": false
 }
 ```
 - `turn_kind`: `"user_turn"` | `"tool_continuation"` | `"error_retry"`
 - `user_pin`: `null` | `"fast"` | `"balanced"` | `"deep"`
-- `provider`: `"gemini"` (`"codex"` and `"claude"` return `501 Not Implemented` in Phase 1/2; unknown providers return `400 Bad Request`)
+- `provider`: `"gemini"` | `"codex"` | `"claude"` (unknown providers return `400 Bad Request`)
+- `provider_unavailable`: when `true`, resolves via the provider's configured `fallback_provider` (or returns `503 Service Unavailable` if none is configured)
 
 Response (`200 OK`):
 ```json
 {
+  "provider": "gemini",
   "model": "gemini-2.5-pro",
   "tier": "deep",
   "effort": "high",
@@ -45,9 +48,43 @@ Response (`200 OK`):
 }
 ```
 
+### `POST /v1/pin`
+Requires `Authorization: Bearer <token>` header. Pins or unpins an explicit model for a session.
+
+Request body (set `model: null` to unpin):
+```json
+{
+  "session_id": "s1",
+  "model": "gpt-5.3-codex",
+  "effort": "high"
+}
+```
+
+Response (`200 OK`):
+```json
+{
+  "session_id": "s1",
+  "pinned_model": "gpt-5.3-codex"
+}
+```
+
 ---
 
 ## `swb` CLI (`switchboard-cli`)
+
+### `swb init`
+Initializes `~/.switchboard/` (`0700`), a random bearer token (`0600`), default `config.toml` (`shadow_mode = true`, `laya.mode = "http"`), and the SQLite database. Will not overwrite existing files unless `--force` is passed.
+
+```bash
+swb init [--dir ~/.switchboard] [--force]
+```
+
+### `swb doctor`
+Runs diagnostics for `config.toml` parsing, bearer token permissions, SQLite WAL + schema version, provider model maps, `switchboardd` health, and Laya endpoint reachability (when `laya.mode = "http"`). Exits non-zero only on critical failures.
+
+```bash
+swb doctor [--dir ~/.switchboard] [--url http://127.0.0.1:4720]
+```
 
 ### `swb route-check`
 Sends a `POST /v1/route` request to a running `switchboardd` instance and prints the JSON response.
@@ -64,6 +101,21 @@ swb route-check \
 ```
 Optional `--pin fast|balanced|deep` overrides classification.
 
+### `swb hook`
+Pre-turn advisory hook for shell, Cloudroom, or T3 Code shims. Reads `task_text` from `--text` or `stdin`, sends `POST /v1/route` over `--socket` or `--url`, and prints single-line JSON. Fails open with `{"model":null,"abstained":true,"reason":"daemon_unreachable"}` and exit `0` if `switchboardd` is unreachable.
+
+```bash
+echo "Fix typo" | swb hook --provider codex --session s1 --turn-kind user_turn
+```
+
+### `swb pin` & `swb unpin`
+Sets or clears `pinned_by_user` directly in the SQLite `sessions` table.
+
+```bash
+swb pin --session s1 --model gpt-5.3-codex --effort high
+swb unpin --session s1
+```
+
 ### `swb tail`
 Reads recent entries from the `route_decisions` SQLite table.
 
@@ -72,29 +124,25 @@ swb tail --db ~/.switchboard/switchboard.db --limit 20
 swb tail --limit 10 --json
 ```
 
-### `swb eval`
-Replays a JSONL dataset across three strategies and prints a Markdown comparison table:
-
-1. `static_balanced`: Always selects `Balanced` / `Medium`.
-2. `raw_laya`: Uses classifier output directly without abstention fallback or sticky gating.
-3. `calibrated_sticky`: Full `Router` with abstention fallback and per-session upward-only sticky escalation.
+### `swb stats`
+Queries `route_decisions` over a relative window (`m`, `h`, or `d`) and prints total turns, abstention rate, escalation rate, fallback rate, tier distribution, and p50/p95 latency.
 
 ```bash
-swb eval --input eval.jsonl --out report.json
+swb stats --since 24h
 ```
-Optional flags:
-- `--laya-url <url>`: Use `HttpLayaClient` against a live Laya sidecar instead of `MockClassifier::heuristic()`.
-- `--min-confidence <f64>`: Confidence threshold (default `0.60`).
 
-Input JSONL format (one object per line):
+### `swb eval`
+Replays a JSONL dataset across `static_balanced`, `raw_laya`, and `calibrated_sticky` and prints a Markdown comparison table. Supports `--laya-mode http|onnx|candle`.
+
+```bash
+swb eval --laya-mode onnx \
+  --model-path ~/.switchboard/models/laya/model.onnx \
+  --tokenizer-path ~/.switchboard/models/laya/tokenizer.json \
+  --input evals/evals.jsonl \
+  --out reports/report.json
+```
+
+Input JSONL format (single-line JSONL or pretty-printed JSON objects):
 ```json
 {"id":"1","task_text":"fix typo","expected_tier":"fast","turn_kind":"user_turn","session_id":"s1","retry_count":0}
 ```
-
-Reported metrics:
-- **Accuracy**: Fraction of rows where `chosen_tier == expected_tier`.
-- **Abstention**: Fraction of rows where the strategy abstained.
-- **Escalation**: Fraction of rows where the tier escalated upward.
-- **Over-routing (Deep on Fast)**: Fraction of `expected_tier = fast` rows routed to `deep`.
-- **Under-routing (Fast on Deep)**: Fraction of `expected_tier = deep` rows routed to `fast`.
-- **p50 / p95 (ms)**: 50th and 95th percentile classification latency in milliseconds.
