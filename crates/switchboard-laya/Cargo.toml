@@ -1,0 +1,30 @@
+[package]
+name = "switchboard-laya"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+test-utils = []
+local-onnx = ["dep:ort", "dep:tokenizers", "dep:tokio"]
+local-candle = ["dep:candle-core", "dep:candle-nn", "dep:tokenizers"]
+
+[dependencies]
+async-trait.workspace = true
+candle-core = { version = "0.8", optional = true }
+candle-nn = { version = "0.8", optional = true }
+ort = { version = "2.0.0-rc.9", optional = true }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+switchboard-core = { path = "../switchboard-core" }
+tokio = { workspace = true, optional = true }
+tokenizers = { version = "0.21", optional = true, default-features = false, features = ["onig"] }
+tracing.workspace = true
+
+[dev-dependencies]
+switchboard-laya = { path = ".", features = ["test-utils"] }
+tokio.workspace = true
+
+[lints]
+workspace = true

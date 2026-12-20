@@ -1,0 +1,32 @@
+[package]
+name = "switchboardd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+local-onnx = ["switchboard-laya/local-onnx"]
+local-candle = ["switchboard-laya/local-candle"]
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+switchboard-core = { path = "../switchboard-core" }
+switchboard-laya = { path = "../switchboard-laya" }
+switchboard-providers = { path = "../switchboard-providers" }
+switchboard-store = { path = "../switchboard-store" }
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+switchboard-laya = { path = "../switchboard-laya", features = ["test-utils"] }
+tempfile = "3.15"
+tower = { workspace = true, features = ["util"] }
+
+[lints]
+workspace = true

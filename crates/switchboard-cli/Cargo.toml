@@ -1,0 +1,34 @@
+[package]
+name = "switchboard-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+local-onnx = ["switchboard-laya/local-onnx"]
+local-candle = ["switchboard-laya/local-candle"]
+
+[[bin]]
+name = "swb"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+switchboard-core = { path = "../switchboard-core" }
+switchboard-laya = { path = "../switchboard-laya" }
+switchboard-providers = { path = "../switchboard-providers" }
+switchboard-store = { path = "../switchboard-store" }
+tokio.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+switchboard-laya = { path = "../switchboard-laya", features = ["test-utils"] }
+tempfile = "3.15"
+
+[lints]
+workspace = true

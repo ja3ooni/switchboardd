@@ -1,0 +1,240 @@
+{
+    "id": "oai_f01",
+    "task_text": "Fix the typo 'complie' to 'compile' in docs/api-and-cli.md.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f01",
+    "retry_count": 0
+}
+{
+    "id": "oai_f02",
+    "task_text": "Format the OpenAI model mapping table in `codex.rs` with rustfmt.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f02",
+    "retry_count": 0
+}
+{
+    "id": "oai_f03",
+    "task_text": "Rename `tmp_tok` to `bearer_token` in `CodexClient::new()`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f03",
+    "retry_count": 0
+}
+{
+    "id": "oai_f04",
+    "task_text": "Add a doc comment to `CodexConfig::default()`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f04",
+    "retry_count": 0
+}
+{
+    "id": "oai_f05",
+    "task_text": "Update `gpt-5-mini` timeout constant from 300ms to 250ms.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f05",
+    "retry_count": 0
+}
+{
+    "id": "oai_f06",
+    "task_text": "Remove unused import `std::fmt` from `codex_adapter.rs`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f06",
+    "retry_count": 0
+}
+{
+    "id": "oai_f07",
+    "task_text": "Add `OPENAI_API_KEY` to `.gitignore` comments and `.env.example`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f07",
+    "retry_count": 0
+}
+{
+    "id": "oai_f08",
+    "task_text": "Change JSON field `max_tok` to `max_output_tokens` in the Responses API payload.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f08",
+    "retry_count": 0
+}
+{
+    "id": "oai_f09",
+    "task_text": "Sort the OpenAI tool enum variants alphabetically.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f09",
+    "retry_count": 0
+}
+{
+    "id": "oai_f10",
+    "task_text": "Update the CLI help string for `--provider codex`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_f10",
+    "retry_count": 0
+}
+{
+    "id": "oai_b01",
+    "task_text": "Implement serde structs for the OpenAI Responses API streaming SSE events.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b01",
+    "retry_count": 0
+}
+{
+    "id": "oai_b02",
+    "task_text": "Add unit tests for `CodexPolicy` mapping `Fast`, `Balanced`, and `Deep` tiers.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b02",
+    "retry_count": 0
+}
+{
+    "id": "oai_b03",
+    "task_text": "Parse OpenAI `x-ratelimit-remaining-tokens` headers and log warnings below 10%.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b03",
+    "retry_count": 0
+}
+{
+    "id": "oai_b04",
+    "task_text": "Map OpenAI `reasoning.effort` (`low`, `medium`, `high`) to `Effort` in `CodexPolicy`.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b04",
+    "retry_count": 0
+}
+{
+    "id": "oai_b05",
+    "task_text": "Write a helper to convert tool call JSON schemas into OpenAI strict function definitions.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b05",
+    "retry_count": 0
+}
+{
+    "id": "oai_b06",
+    "task_text": "Add exponential backoff on HTTP 429 from `api.openai.com` before triggering fallback.",
+    "expected_tier": "balanced",
+    "turn_kind": "error_retry",
+    "session_id": "s_oai_b06",
+    "retry_count": 1
+}
+{
+    "id": "oai_b07",
+    "task_text": "Serialize prompt cache key `prompt_cache_key` for Codex multi-turn sessions.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b07",
+    "retry_count": 0
+}
+{
+    "id": "oai_b08",
+    "task_text": "Add a `--codex-fallback` flag to `swb route-check` and wire `provider_unavailable`.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b08",
+    "retry_count": 0
+}
+{
+    "id": "oai_b09",
+    "task_text": "Validate that `CodexConfig` rejects empty model strings during startup.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b09",
+    "retry_count": 0
+}
+{
+    "id": "oai_b10",
+    "task_text": "Log OpenAI `usage.cached_tokens` alongside latency in `switchboard-store`.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_b10",
+    "retry_count": 0
+}
+{
+    "id": "oai_d01",
+    "task_text": "Refactor the Codex retry loop and circuit breaker across `switchboard-core` and `switchboard-providers`.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d01",
+    "retry_count": 0
+}
+{
+    "id": "oai_d02",
+    "task_text": "Design the cross-provider fallback architecture between `codex`, `claude`, and `gemini` under quota exhaustion.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d02",
+    "retry_count": 0
+}
+{
+    "id": "oai_d03",
+    "task_text": "Debug race condition in concurrent Codex tool-continuation sessions mutating SQLite sticky state.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_oai_d03",
+    "retry_count": 1
+}
+{
+    "id": "oai_d04",
+    "task_text": "Refactor `PreRouterStripper` to strip oversized OpenAI `tools` JSON schemas without breaking multi-turn cache keys.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d04",
+    "retry_count": 0
+}
+{
+    "id": "oai_d05",
+    "task_text": "Debug why `gpt-5.3-codex` escalations are not persisting `chosen_provider` after SQLite migration.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_oai_d05",
+    "retry_count": 2
+}
+{
+    "id": "oai_d06",
+    "task_text": "Architect an end-to-end replay harness comparing `gpt-5-mini`, `gpt-5-codex`, and `gpt-5.3-codex` cost vs accuracy.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d06",
+    "retry_count": 0
+}
+{
+    "id": "oai_d07",
+    "task_text": "Refactor `ProviderRegistry` to support weighted health-aware fallback when OpenAI returns 429.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d07",
+    "retry_count": 0
+}
+{
+    "id": "oai_d08",
+    "task_text": "Debug subtle deadlocks in async `swb hook` Unix socket framing under high concurrency.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_oai_d08",
+    "retry_count": 1
+}
+{
+    "id": "oai_d09",
+    "task_text": "Design temperature calibration and margin thresholds specifically tuned for Codex vs Gemini task distributions.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d09",
+    "retry_count": 0
+}
+{
+    "id": "oai_d10",
+    "task_text": "Refactor the entire `switchboardd` request pipeline to trace OpenAI `request_id` end-to-end.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_oai_d10",
+    "retry_count": 0
+}

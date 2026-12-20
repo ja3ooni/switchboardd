@@ -1,0 +1,400 @@
+{
+    "id": "f01",
+    "task_text": "Fix the typo 'recieve' to 'receive' in README.md line 42.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f01",
+    "retry_count": 0
+}
+{
+    "id": "f02",
+    "task_text": "Rename variable `tmp_val` to `latency_ms` inside `record_metric()`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f02",
+    "retry_count": 0
+}
+{
+    "id": "f03",
+    "task_text": "Add a one-line doc comment to `pub enum TurnKind`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f03",
+    "retry_count": 0
+}
+{
+    "id": "f04",
+    "task_text": "Sort the Cargo.toml dependencies alphabetically.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f04",
+    "retry_count": 0
+}
+{
+    "id": "f05",
+    "task_text": "Change the default HTTP timeout from 500ms to 250ms in `config.rs`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f05",
+    "retry_count": 0
+}
+{
+    "id": "f06",
+    "task_text": "Write a regex to match ISO-8601 UTC timestamps.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f06",
+    "retry_count": 0
+}
+{
+    "id": "f07",
+    "task_text": "Update the log level from `info!` to `debug!` in the healthcheck handler.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f07",
+    "retry_count": 0
+}
+{
+    "id": "f08",
+    "task_text": "Format this JSON config block and remove the trailing comma.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f08",
+    "retry_count": 0
+}
+{
+    "id": "f09",
+    "task_text": "What flag makes `cargo test` show stdout for passing tests?",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f09",
+    "retry_count": 0
+}
+{
+    "id": "f10",
+    "task_text": "Export `PreRouterStripper` from `switchboard-laya/src/lib.rs`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f10",
+    "retry_count": 0
+}
+{
+    "id": "f11",
+    "task_text": "Add `*.db-wal` and `*.db-shm` to `.gitignore`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f11",
+    "retry_count": 0
+}
+{
+    "id": "f12",
+    "task_text": "Convert this `if let Some(x)` block to use `.unwrap_or_default()`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f12",
+    "retry_count": 0
+}
+{
+    "id": "f13",
+    "task_text": "Bitte ändere den Port in der Beispiel-Config von 8080 auf 4720.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f13",
+    "retry_count": 0
+}
+{
+    "id": "f14",
+    "task_text": "Füge einen kurzen Kommentar zu `fn sha256_hex` hinzu.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f14",
+    "retry_count": 0
+}
+{
+    "id": "f15",
+    "task_text": "Show the SQL query to count rows in `route_decisions` grouped by `chosen_tier`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f15",
+    "retry_count": 0
+}
+{
+    "id": "f16",
+    "task_text": "Replace `String::from(\"\")` with `String::new()` in `router.rs`.",
+    "expected_tier": "fast",
+    "turn_kind": "user_turn",
+    "session_id": "s_f16",
+    "retry_count": 0
+}
+{
+    "id": "b01",
+    "task_text": "Refactor `PreRouterStripper` to extract diff-stripping and tool-schema-stripping into separate private helpers with unit tests.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b01",
+    "retry_count": 0
+}
+{
+    "id": "b02",
+    "task_text": "Add bearer-token middleware in `axum` that checks `Authorization: Bearer <token>` using constant-time comparison.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b02",
+    "retry_count": 0
+}
+{
+    "id": "b03",
+    "task_text": "Write integration tests for `SqliteStore::upsert_session` and `insert_decision` using an in-memory SQLite DB.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b03",
+    "retry_count": 0
+}
+{
+    "id": "b04",
+    "task_text": "Implement `FromStr` and `Display` for `Tier` and `Effort` with clear `thiserror` error variants.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b04",
+    "retry_count": 0
+}
+{
+    "id": "b05",
+    "task_text": "Add a `--json` flag to `swb route-check` so CI scripts can parse the decision output.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b05",
+    "retry_count": 0
+}
+{
+    "id": "b06",
+    "task_text": "Split `switchboard-providers/src/lib.rs` into `gemini.rs`, `codex.rs`, and `claude.rs` modules behind feature flags.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b06",
+    "retry_count": 0
+}
+{
+    "id": "b07",
+    "task_text": "Create a TOML config loader that merges file defaults with `SWITCHBOARD_*` environment variable overrides.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b07",
+    "retry_count": 0
+}
+{
+    "id": "b08",
+    "task_text": "Write a `swb tail --follow` loop that polls SQLite every 500ms and prints new `route_decisions` rows in a compact format.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b08",
+    "retry_count": 0
+}
+{
+    "id": "b09",
+    "task_text": "Add graceful shutdown handling to `switchboardd` on SIGINT and SIGTERM using `tokio::signal`.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b09",
+    "retry_count": 0
+}
+{
+    "id": "b10",
+    "task_text": "Implement temperature scaling `softmax(logits / T)` in `switchboard-laya` with numerical stability (subtract max logit first).",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b10",
+    "retry_count": 0
+}
+{
+    "id": "b11",
+    "task_text": "Update `POST /v1/route` to return HTTP 400 with structured JSON error details when `session_id` is empty.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b11",
+    "retry_count": 0
+}
+{
+    "id": "b12",
+    "task_text": "Refactor the `match (tier, effort)` lookup in `GeminiPolicy` to read from a validated `HashMap` loaded at startup.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b12",
+    "retry_count": 0
+}
+{
+    "id": "b13",
+    "task_text": "Baue einen Unit-Test für den Fallback auf `Tier::Balanced`, wenn `confidence < min_confidence` ist.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b13",
+    "retry_count": 0
+}
+{
+    "id": "b14",
+    "task_text": "Refactore `HttpLayaClient`, damit bei HTTP 429 oder Timeout ein strukturierter `tracing::warn!` Log mit `session_id` geschrieben wird.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b14",
+    "retry_count": 0
+}
+{
+    "id": "b15",
+    "task_text": "Add a SQLite migration helper that adds an optional `cost_usd` column to `route_decisions` without breaking existing DBs.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b15",
+    "retry_count": 0
+}
+{
+    "id": "b16",
+    "task_text": "Write a `PreRouterStripper` rule that truncates fenced code blocks longer than 80 lines while preserving the opening line and error message.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b16",
+    "retry_count": 0
+}
+{
+    "id": "b17",
+    "task_text": "Draft a GitHub Actions workflow running `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`.",
+    "expected_tier": "balanced",
+    "turn_kind": "user_turn",
+    "session_id": "s_b17",
+    "retry_count": 0
+}
+{
+    "id": "d01",
+    "task_text": "Diagnose a deadlock in `switchboardd`: under concurrent `POST /v1/route` load, `rusqlite::Connection` behind `tokio::sync::Mutex` stalls the runtime workers.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d01",
+    "retry_count": 0
+}
+{
+    "id": "d02",
+    "task_text": "Design a zero-copy Unix domain socket protocol and framing strategy so Cloudroom and T3 Code shims add less than 1ms IPC overhead.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d02",
+    "retry_count": 0
+}
+{
+    "id": "d03",
+    "task_text": "My temperature-calibrated Laya classifier has 0.18 Expected Calibration Error on German/English mixed prompts. Propose a validation split and Platt/temperature scaling procedure to fix overconfidence.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d03",
+    "retry_count": 0
+}
+{
+    "id": "d04",
+    "task_text": "Audit `switchboard-core` and `switchboard-laya` for subtle prompt-cache invalidation bugs across `user_turn`, `tool_continuation`, and `error_retry` transitions.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d04",
+    "retry_count": 0
+}
+{
+    "id": "d05",
+    "task_text": "Refactor the synchronous `Classifier` trait to support async cancellation, hedging, and circuit-breaking without breaking object safety (`dyn Classifier`).",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d05",
+    "retry_count": 0
+}
+{
+    "id": "d06",
+    "task_text": "Compare running edited Laya via ONNX Runtime (`ort`), `candle`, and a local Python sidecar on M4 Apple Silicon for p99 latency, RSS memory, and cold-start time.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d06",
+    "retry_count": 0
+}
+{
+    "id": "d07",
+    "task_text": "`cargo test` still fails after two fixes: `error[E0277]: dyn Classifier cannot be sent between threads safely` in `axum::State`. Trace the lifetime/Send bounds and fix cleanly.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_1",
+    "retry_count": 2
+}
+{
+    "id": "d08",
+    "task_text": "SQLite throws `SQLITE_BUSY` sporadically during `swb eval` + `switchboardd` concurrent writes even with WAL mode enabled. Analyze busy_timeout, transaction scope, and writer-thread architecture.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_2",
+    "retry_count": 2
+}
+{
+    "id": "d09",
+    "task_text": "Under high load `HttpLayaClient` leaks sockets in CLOSE_WAIT despite a 250ms timeout. Investigate `reqwest::Client` pooling, keep-alive, and dropped futures.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_3",
+    "retry_count": 3
+}
+{
+    "id": "d10",
+    "task_text": "Analyze the security boundary for a local `switchboardd` daemon exposing `127.0.0.1:4720` vs a Unix socket with `0600` permissions (DNS rebinding, CSRF, local privilege escalation).",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d10",
+    "retry_count": 0
+}
+{
+    "id": "d11",
+    "task_text": "Die Sticky-Escalation springt nach einem `error_retry` wieder zurück auf `Fast`, wenn der nächste `user_turn` kurz ist. Finde den State-Machine-Bug und entwirf eine deterministische Übergangsmatrix.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_4",
+    "retry_count": 1
+}
+{
+    "id": "d12",
+    "task_text": "Wir brauchen eine saubere Abstraktion für Provider-Quotas und Rate-Limit-Backpressure in `switchboard-providers`, damit `CodexPolicy` und `ClaudePolicy` später automatisch auf `GeminiPolicy` oder abstained fallback wechseln können.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d12",
+    "retry_count": 0
+}
+{
+    "id": "d13",
+    "task_text": "The replay harness reports 8% under-routing (`Deep` labeled as `Fast`). Propose a cost-sensitive loss matrix and margin threshold sweep to drive under-routing below 1%.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d13",
+    "retry_count": 0
+}
+{
+    "id": "d14",
+    "task_text": "Trace why `PreRouterStripper` accidentally strips critical Rust compiler borrow-checker spans when a prompt contains nested Markdown backticks.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_5",
+    "retry_count": 2
+}
+{
+    "id": "d15",
+    "task_text": "Design a multi-turn eval metric that penalizes unnecessary mid-session model switches (prompt-cache misses) while rewarding timely escalation on repeated compiler errors.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d15",
+    "retry_count": 0
+}
+{
+    "id": "d16",
+    "task_text": "Plan the migration from a standalone `switchboardd` HTTP daemon to an embeddable `switchboard-core` library usable from both Rust (`cloudroom`) and TypeScript (`t3code`) via napi-rs or FFI.",
+    "expected_tier": "deep",
+    "turn_kind": "user_turn",
+    "session_id": "s_d16",
+    "retry_count": 0
+}
+{
+    "id": "d17",
+    "task_text": "Debug a subtle floating-point NaN propagation in `softmax(logits / T)` when `T` is near zero or an upstream logit is `-inf`, and verify all edge cases with property-based tests.",
+    "expected_tier": "deep",
+    "turn_kind": "error_retry",
+    "session_id": "s_escalate_6",
+    "retry_count": 1
+}

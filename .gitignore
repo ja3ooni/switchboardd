@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target/
+
+# Local SQLite databases and runtime sockets/logs
+*.db
+*.db-wal
+*.db-shm
+*.sock
+
+# Local config overrides and eval outputs
+switchboard.toml
+report.json
+reports/
+
+# Python virtualenv & model weights
+.venv/
+*.onnx
+*.safetensors
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
